@@ -41,9 +41,13 @@ Bygga själv: `./gradlew assembleDebug` (kräver Android SDK, JDK 17).
   eftersom ExoPlayer bara kan vanlig RTSP.
 - Bambu Clouds API är inofficiellt och kan ändras av Bambu Lab.
 
-## Antigravity-genväg
+## Antigravity-app
 
-Modulen `antigravity/` är en liten separat app (**Antigravity**) som bara öppnar
-<https://antigravity.google.com/remote?project=outside-of-project> i webbläsaren när du trycker
-på ikonen. Den byggs i samma körning och läggs upp som `Antigravity-<version>.apk` bredvid
-Bambu Live under **Releases**.
+Modulen `antigravity/` är en liten separat app (**Antigravity**, med Antigravity-loggan som ikon)
+som visar <https://antigravity.google.com/remote?project=outside-of-project> i helskärm, utan
+webbläsarens adressfält och menyer, så att sidan ser ut som en egen app.
+
+- Inloggning sparas mellan gångerna (cookies). Fönster som sidan öppnar, t.ex. Google-inloggning,
+  visas ovanpå och stängs automatiskt.
+- Svep från kanten för att tillfälligt visa statusfältet. Bakåt-knappen går bakåt på sidan.
+- Byggs i samma körning och läggs upp som `Antigravity-<version>.apk` under **Releases**.
