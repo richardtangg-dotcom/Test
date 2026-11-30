@@ -103,7 +103,9 @@ public class MainActivity extends Activity {
             w.setDecorFitsSystemWindows(false);
             WindowInsetsController c = w.getInsetsController();
             if (c != null) {
-                c.hide(WindowInsets.Type.systemBars());
+                // Statusfältet döljs, men navigeringsfältet längst ner är alltid synligt.
+                c.hide(WindowInsets.Type.statusBars());
+                c.show(WindowInsets.Type.navigationBars());
                 c.setSystemBarsBehavior(WindowInsetsController.BEHAVIOR_SHOW_TRANSIENT_BARS_BY_SWIPE);
             }
         } else {
@@ -114,13 +116,10 @@ public class MainActivity extends Activity {
     @SuppressWarnings("deprecation")
     private static void legacyFullscreen(Window w) {
         w.getDecorView().setSystemUiVisibility(
-                View.SYSTEM_UI_FLAG_IMMERSIVE_STICKY
-                        | View.SYSTEM_UI_FLAG_FULLSCREEN
-                        | View.SYSTEM_UI_FLAG_HIDE_NAVIGATION
-                        | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
+                View.SYSTEM_UI_FLAG_FULLSCREEN | View.SYSTEM_UI_FLAG_LAYOUT_STABLE);
     }
 
-    /** Håller sidan fri från kameraurklipp och tangentbord. */
+    /** Håller sidan fri från navigeringsfält, kameraurklipp och tangentbord. */
     private void applyInsets() {
         if (Build.VERSION.SDK_INT < 30) return;
         root.setOnApplyWindowInsetsListener((v, insets) -> {

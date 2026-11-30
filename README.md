@@ -49,5 +49,6 @@ webbläsarens adressfält och menyer, så att sidan ser ut som en egen app.
 
 - Inloggning sparas mellan gångerna (cookies). Fönster som sidan öppnar, t.ex. Google-inloggning,
   visas ovanpå och stängs automatiskt.
-- Svep från kanten för att tillfälligt visa statusfältet. Bakåt-knappen går bakåt på sidan.
+- Androids navigeringsfält (⦀ ◯ ‹) syns alltid längst ner. Statusfältet är dolt men kan
+  visas tillfälligt genom att svepa nedåt från toppen. Bakåt går bakåt på sidan.
 - Byggs i samma körning och läggs upp som `Antigravity-<version>.apk` under **Releases**.
