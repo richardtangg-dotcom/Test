@@ -27,7 +27,7 @@
 html,body{height:100%;margin:0;background:var(--night);overflow:hidden}
 body{font-family:var(--ui);color:var(--cream);-webkit-user-select:none;user-select:none;
   touch-action:manipulation;-webkit-tap-highlight-color:transparent;overscroll-behavior:none}
-#stage{position:fixed;inset:0;background:var(--night);overflow:hidden}
+#stage{position:fixed;left:0;top:0;width:100vw;height:100vh;background:var(--night);overflow:hidden;transform-origin:0 0}
 #dim{position:fixed;inset:0;background:#000;opacity:0;pointer-events:none}
 
 .band{position:absolute;overflow:hidden;background:#3a1d0c;contain:strict}
@@ -110,6 +110,12 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffd27a;outline-offse
 .row input[type=range]{grid-column:1/-1;width:100%;accent-color:var(--ember)}
 .check{display:flex;align-items:center;gap:10px;padding:8px 0;font-size:15px}
 .check input{width:20px;height:20px;accent-color:var(--ember)}
+.choice{padding:6px 0}
+.choice>span{display:block;font-size:15px;margin-bottom:8px}
+.seg{display:flex;flex-wrap:wrap;gap:8px}
+.seg button{padding:9px 13px;font-size:14px}
+.seg button[aria-pressed=true]{background:var(--ember);border-color:var(--ember);color:#fff}
+.note{font-size:13px;color:var(--muted);margin:6px 0 0;line-height:1.45}
 .foot{display:flex;flex-wrap:wrap;gap:10px;margin-top:14px}
 .wrap{max-width:34rem;margin:0 auto}
 </style>
@@ -147,7 +153,7 @@ button:focus-visible,input:focus-visible{outline:2px solid #ffd27a;outline-offse
 (()=>{
 'use strict';
 /* ---------- Inställningar ---------- */
-const DEF={floors:3,count:6,speed:1,knock:1,frost:1,bright:1,top:2,bottom:2,gap:6,side:0,sound:true,vol:.7,bubbles:true};
+const DEF={floors:3,count:6,speed:1,knock:1,frost:1,bright:1,top:2,bottom:2,gap:6,side:0,sound:true,vol:.7,bubbles:true,rot:0,orient:'portrait'};
 const KEY='tomtar-frostglas-v1';
 let S=Object.assign({},DEF);
 try{const s=JSON.parse(localStorage.getItem(KEY)||'{}');Object.assign(S,s)}catch(e){}
@@ -402,10 +408,20 @@ class Gnome{
 }
 
 /* ---------- Effekter på glaset ---------- */
-const panOf=g=>(g.band.x+g.x*g.band.w)/innerWidth*1.6-.8;
+const panOf=g=>(g.band.x+g.x*g.band.w)/SW*1.6-.8;
+/* Skärmkoordinater -> scenens koordinater (scenen kan vara roterad) */
+function toStage(sx,sy){
+  const iw=innerWidth,ih=innerHeight;
+  switch(S.rot){
+    case 90: return {x:sy,y:iw-sx};
+    case 180: return {x:iw-sx,y:ih-sy};
+    case 270: return {x:ih-sy,y:sx};
+    default: return {x:sx,y:sy};
+  }
+}
 function partPos(g,el){
-  const r=el.getBoundingClientRect(),br=g.band.el.getBoundingClientRect();
-  return {x:r.left+r.width/2-br.left,y:r.top+r.height/2-br.top,w:r.width};
+  const r=el.getBoundingClientRect(), c=toStage(r.left+r.width/2,r.top+r.height/2);
+  return {x:c.x-g.band.x,y:c.y-g.band.y,w:Math.max(r.width,r.height)};
 }
 function addTo(b,layer,el,ms){b[layer].appendChild(el);setTimeout(()=>el.remove(),ms)}
 function knockFX(g,first){
@@ -676,8 +692,16 @@ function setCount(){
     const g=new Gnome(b);g.task=waitT(rnd(0,2.5));gnomes.push(g);
   }
 }
+let SW=innerWidth,SH=innerHeight;
+function placeStage(){
+  const iw=innerWidth,ih=innerHeight,side=S.rot===90||S.rot===270;
+  SW=side?ih:iw;SH=side?iw:ih;
+  const pos={0:[0,0],90:[iw,0],180:[iw,ih],270:[0,ih]}[S.rot]||[0,0];
+  Object.assign(stage.style,{width:SW+'px',height:SH+'px',left:pos[0]+'px',top:pos[1]+'px',transform:S.rot?`rotate(${S.rot}deg)`:'none'});
+}
 function layout(){
-  const W=innerWidth,H=innerHeight;
+  placeStage();
+  const W=SW,H=SH;
   const top=H*S.top/100,bot=H*S.bottom/100,gap=H*S.gap/100,side=W*S.side/100,n=bands.length;
   const bh=Math.max(20,(H-top-bot-gap*(n-1))/n);
   bands.forEach((b,i)=>{
@@ -715,7 +739,7 @@ stage.addEventListener('pointerup',e=>{
   const now=performance.now();
   if(now-lastTap<320){clearTimeout(tapTimer);lastTap=0;openPanel();return}
   lastTap=now;
-  const cx=e.clientX,cy=e.clientY;
+  const {x:cx,y:cy}=toStage(e.clientX,e.clientY);
   tapTimer=setTimeout(()=>summon(cx,cy),330);
 });
 function summon(cx,cy){
@@ -737,6 +761,11 @@ const CTRL=[
   {k:'gap',label:'Mörkt mellan raderna',min:0,max:25,step:.5,f:v=>v+' %'},
   {k:'side',label:'Mörkt på sidorna',min:0,max:30,step:.5,f:v=>v+' %'},
   {chk:'guides',label:'Justeringsläge (vita, numrerade rader)'},
+  ['Visning'],
+  {sel:'orient',label:'Skärmläge',opts:[['portrait','Stående (vertikalt)'],['landscape','Liggande'],['auto','Följ telefonen']],
+    note:()=>APP?'Låser skärmen i det läget, även om telefonen lutas.':'I webbläsaren låses läget bara i helskärm, och inte på alla telefoner. Använd annars telefonens rotationslås, eller appen.'},
+  {sel:'rot',label:'Rotera bilden',opts:[[0,'Ingen'],[90,'90° medurs'],[180,'180°'],[270,'90° moturs']],
+    note:()=>'Vrider hela bilden. Ligger telefonen på sidan bakom modellen kan raderna ändå hamna ovanför varandra.'},
   ['Tomtar'],
   {k:'count',label:'Antal tomtar',min:1,max:12,step:1,f:v=>v,act:'count'},
   {k:'speed',label:'Livlighet',min:.4,max:1.8,step:.05,f:v=>v.toFixed(2)+'×'},
@@ -753,6 +782,17 @@ function buildCtrls(){
   const box=$('#ctrls');box.innerHTML='';
   for(const c of CTRL){
     if(Array.isArray(c)){const h=document.createElement('h3');h.textContent=c[0];box.appendChild(h);continue}
+    if(c.sel){
+      const w=document.createElement('div');w.className='choice';
+      w.innerHTML=`<span id="l-${c.sel}">${c.label}</span><div class="seg" role="group" aria-labelledby="l-${c.sel}">${c.opts.map(([v,t])=>`<button type="button" data-v="${v}" aria-pressed="${String(S[c.sel])===String(v)}">${t}</button>`).join('')}</div>${c.note?`<p class="note">${c.note()}</p>`:''}`;
+      w.querySelectorAll('button').forEach(btn=>btn.addEventListener('click',()=>{
+        const v=btn.dataset.v;S[c.sel]=c.sel==='rot'?parseInt(v,10):v;save();
+        w.querySelectorAll('button').forEach(o=>o.setAttribute('aria-pressed',String(o===btn)));
+        if(c.sel==='orient') applyOrient();
+        layout();
+      }));
+      box.appendChild(w);continue;
+    }
     if(c.chk){
       const l=document.createElement('label');l.className='check';
       const val=c.chk==='guides'?guides:S[c.chk];
@@ -778,17 +818,37 @@ function buildCtrls(){
 }
 function openPanel(){buildCtrls();$('#panel').hidden=false}
 $('#close').addEventListener('click',()=>{$('#panel').hidden=true;guides=false;layout()});
-$('#reset').addEventListener('click',()=>{const n=S.floors!==DEF.floors;S=Object.assign({},DEF);save();if(n)buildBands();setCount();if(Snd.out)Snd.out.gain.value=S.vol;layout();buildCtrls()});
+$('#reset').addEventListener('click',()=>{const n=S.floors!==DEF.floors;S=Object.assign({},DEF);save();if(n)buildBands();setCount();if(Snd.out)Snd.out.gain.value=S.vol;applyOrient();layout();buildCtrls()});
 $('#full').addEventListener('click',goFull);
+
+/* ---------- Skärmläge (appen styr det själv, webbläsaren försöker) ---------- */
+const APP=window.TomtarApp||null;
+if(APP){try{const o=APP.getOrientation();if(o)S.orient=o}catch(e){}}
+function applyOrient(){
+  if(APP){try{APP.setOrientation(S.orient)}catch(e){}return}
+  const so=screen.orientation;if(!so||!so.lock) return;
+  try{
+    if(S.orient==='auto'){so.unlock&&so.unlock();return}
+    const p=so.lock(S.orient==='landscape'?'landscape':'portrait');if(p&&p.catch)p.catch(()=>{});
+  }catch(e){}
+}
+/* Tillbaka-knappen i appen: stäng panelen först */
+if(APP) $('#full').hidden=true;
+window.tomtarBack=()=>{if(!$('#panel').hidden){$('#close').click();return true}return false};
 
 /* ---------- Start, helskärm och skärmlås ---------- */
 let wake=null,started=false;
 async function lockWake(){try{if('wakeLock' in navigator) wake=await navigator.wakeLock.request('screen')}catch(e){}}
 function goFull(){
   const el=document.documentElement,f=el.requestFullscreen||el.webkitRequestFullscreen;
-  try{const p=f&&f.call(el,{navigationUI:'hide'});if(p&&p.catch)p.catch(()=>{})}catch(e){}
+  if(APP||!f) return;
+  try{const p=f.call(el,{navigationUI:'hide'});if(p&&p.then)p.then(applyOrient,()=>{})}catch(e){}
 }
-document.addEventListener('visibilitychange',()=>{if(started&&document.visibilityState==='visible'){lockWake();Snd.ctx&&Snd.ctx.resume&&Snd.ctx.resume()}});
+document.addEventListener('visibilitychange',()=>{
+  const vis=document.visibilityState==='visible';
+  if(Snd.ctx){try{vis?Snd.ctx.resume():Snd.ctx.suspend()}catch(e){}}
+  if(started&&vis) lockWake();
+});
 function start(sound){
   S.sound=sound;save();
   if(sound) Snd.init();
