@@ -9,12 +9,12 @@
     <path android:fillColor="#FFFBF8F2" android:pathData="M40,53 C36,63 40,73 47,78 C50,80 52,81 54,81.5 C56,81 58,80 61,78 C68,73 72,63 68,53 Z" />
     <!-- luvans spets -->
     <path android:fillColor="#FFC41E3A" android:pathData="M50,30 C51,24 56,19 63,16 C64,22 61,27 58,31 Z" />
-    <circle android:fillColor="#FFFBF6EE" android:cx="64" android:cy="15.5" android:radius="3.6" />
+    <path android:fillColor="#FFFBF6EE" android:pathData="M60.4,15.5 a3.6,3.6 0 1,0 7.2,0 a3.6,3.6 0 1,0 -7.2,0 Z" />
     <!-- luva -->
     <path android:fillColor="#FFD6262B" android:pathData="M37,55 C37,42 44,32 53,27 C59,31 70,42 71,55 C62,58 46,58 37,55 Z" />
     <!-- mustasch -->
     <path android:fillColor="#FFEFE9DE" android:pathData="M42,61 C44,57 50,57 54,60 C58,57 64,57 66,61 C61,64 57,63 54,62 C51,63 47,64 42,61 Z" />
     <!-- näsa -->
-    <circle android:fillColor="#FFF29A86" android:cx="54" android:cy="57.5" android:radius="5.2" />
-    <circle android:fillColor="#88FFFFFF" android:cx="52.3" android:cy="55.6" android:radius="1.5" />
+    <path android:fillColor="#FFF29A86" android:pathData="M48.8,57.5 a5.2,5.2 0 1,0 10.4,0 a5.2,5.2 0 1,0 -10.4,0 Z" />
+    <path android:fillColor="#88FFFFFF" android:pathData="M50.8,55.6 a1.5,1.5 0 1,0 3,0 a1.5,1.5 0 1,0 -3,0 Z" />
 </vector>
