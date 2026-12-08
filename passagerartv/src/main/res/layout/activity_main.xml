@@ -1,0 +1,89 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="#FF101418"
+    android:fitsSystemWindows="true"
+    android:orientation="vertical"
+    android:padding="8dp">
+
+    <TextView
+        android:id="@+id/status"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:textColor="#FF90CAF9"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/nowPlaying"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:maxLines="2"
+        android:paddingBottom="4dp"
+        android:textColor="#FFFFFFFF"
+        android:textSize="16sp"
+        android:textStyle="bold" />
+
+    <LinearLayout style="@style/Row">
+        <Button android:id="@+id/btnSvt" style="@style/Btn" android:text="SVT Play" />
+        <Button android:id="@+id/btnYoutube" style="@style/Btn" android:text="YouTube" />
+        <Button android:id="@+id/btnBarn" style="@style/Btn" android:text="Barn" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Row">
+        <EditText
+            android:id="@+id/searchField"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="2"
+            android:hint="Sök eller skriv adress"
+            android:imeOptions="actionSearch"
+            android:inputType="text"
+            android:singleLine="true"
+            android:textColor="#FFFFFFFF"
+            android:textColorHint="#FF888888" />
+        <Button android:id="@+id/btnSearchYt" style="@style/Btn" android:text="Sök YT" />
+        <Button android:id="@+id/btnSearchSvt" style="@style/Btn" android:text="Sök SVT" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Row">
+        <Button android:id="@+id/btnRewind" style="@style/Btn" android:text="−10 s" />
+        <Button android:id="@+id/btnPlay" style="@style/Btn" android:text="▶" />
+        <Button android:id="@+id/btnForward" style="@style/Btn" android:text="+30 s" />
+        <Button android:id="@+id/btnNext" style="@style/Btn" android:text="Nästa" />
+    </LinearLayout>
+
+    <LinearLayout style="@style/Row">
+        <Button android:id="@+id/btnBack" style="@style/Btn" android:text="←" />
+        <Button android:id="@+id/btnReload" style="@style/Btn" android:text="⟳" />
+        <Button android:id="@+id/btnFull" style="@style/Btn" android:text="⛶" />
+        <Button android:id="@+id/btnZoomOut" style="@style/Btn" android:text="A−" />
+        <Button android:id="@+id/btnZoomIn" style="@style/Btn" android:text="A+" />
+    </LinearLayout>
+
+    <Switch
+        android:id="@+id/switchNext"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:padding="4dp"
+        android:text="Rattens ⏭/⏮ byter video (av = hoppar +30/−10 s)"
+        android:textColor="#FFDDDDDD"
+        android:textSize="13sp" />
+
+    <!-- Webbsidan visas här när bilskärmen inte är ansluten. -->
+    <FrameLayout
+        android:id="@+id/stage"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:background="#FF000000" />
+
+    <!-- Pekplatta för bilskärmen när den är ansluten. -->
+    <se.passagerartv.TouchpadView
+        android:id="@+id/touchpad"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:visibility="gone" />
+</LinearLayout>

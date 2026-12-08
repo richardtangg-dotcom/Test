@@ -14,3 +14,4 @@ dependencyResolutionManagement {
 }
 rootProject.name = "BambuLive"
 include(":app")
+include(":passagerartv")

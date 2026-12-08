@@ -40,3 +40,11 @@ Bygga själv: `./gradlew assembleDebug` (kräver Android SDK, JDK 17).
 - `RtspsProxy` är en liten lokal proxy som sköter TLS mot skrivarens självsignerade certifikat,
   eftersom ExoPlayer bara kan vanlig RTSP.
 - Bambu Clouds API är inofficiellt och kan ändras av Bambu Lab.
+
+---
+
+# Passagerar-TV
+
+I mappen [`passagerartv/`](passagerartv/README.md) finns även en app som visar SVT Play och
+YouTube på bilskärmen via Android Auto, för passageraren, med rattkontroller.
+APK:n byggs i samma körning: `PassagerarTV-x.y.apk`.
