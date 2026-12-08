@@ -2,4 +2,9 @@
 <resources>
     <string name="app_name">Antigravity</string>
     <string name="no_app">Ingen app kan öppna länken</string>
+    <string name="widget_name">Antigravity</string>
+    <string name="widget_description">Öppna Antigravity, starta nytt eller sök</string>
+    <string name="title">Antigravity</string>
+    <string name="desc_code">Nytt</string>
+    <string name="desc_search">Sök</string>
 </resources>
