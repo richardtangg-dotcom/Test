@@ -1,38 +1,52 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@android:id/background"
+<!-- Måtten är uppmätta från Claude Code-widgeten: ytterrutan är 1,22 gånger så hög som bred
+     och centreras i cellen, och varje fält är lika stort som dess Code-fält. -->
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="@drawable/widget_bg"
-    android:orientation="vertical"
-    android:padding="@dimen/widget_padding">
+    android:layout_height="match_parent">
 
-    <!-- Antigravity: öppnar Antigravity-appen. -->
     <LinearLayout
-        android:id="@+id/btn_main"
-        style="@style/WidgetPill">
+        android:id="@android:id/background"
+        android:layout_width="match_parent"
+        android:layout_height="@dimen/widget_height"
+        android:layout_gravity="center"
+        android:background="@drawable/widget_bg"
+        android:orientation="vertical"
+        android:paddingStart="@dimen/widget_padding"
+        android:paddingEnd="@dimen/widget_padding">
 
-        <ImageView
-            style="@style/WidgetLogo"
-            android:src="@drawable/antigravity_logo" />
+        <FrameLayout style="@style/WidgetSpacer" />
 
-        <TextView
-            style="@style/WidgetLabel"
-            android:text="@string/title" />
+        <!-- Antigravity: öppnar Antigravity-appen. -->
+        <LinearLayout
+            android:id="@+id/btn_main"
+            style="@style/WidgetPill">
+
+            <ImageView
+                style="@style/WidgetLogo"
+                android:src="@drawable/antigravity_logo" />
+
+            <TextView
+                style="@style/WidgetLabel"
+                android:text="@string/title" />
+        </LinearLayout>
+
+        <FrameLayout style="@style/WidgetSpacer" />
+
+        <!-- Gemini: öppnar den officiella Gemini-appen. -->
+        <LinearLayout
+            android:id="@+id/btn_gemini"
+            style="@style/WidgetPill">
+
+            <ImageView
+                style="@style/WidgetLogo"
+                android:src="@drawable/gemini_logo" />
+
+            <TextView
+                style="@style/WidgetLabel"
+                android:text="@string/gemini" />
+        </LinearLayout>
+
+        <FrameLayout style="@style/WidgetSpacer" />
     </LinearLayout>
-
-    <!-- Gemini: öppnar den officiella Gemini-appen. -->
-    <LinearLayout
-        android:id="@+id/btn_gemini"
-        style="@style/WidgetPill"
-        android:layout_marginTop="@dimen/widget_gap">
-
-        <ImageView
-            style="@style/WidgetLogo"
-            android:src="@drawable/gemini_logo" />
-
-        <TextView
-            style="@style/WidgetLabel"
-            android:text="@string/gemini" />
-    </LinearLayout>
-</LinearLayout>
+</FrameLayout>

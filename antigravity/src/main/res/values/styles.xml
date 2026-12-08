@@ -1,13 +1,19 @@
 <resources>
-    <style name="WidgetPill">
+    <!-- Lika mycket luft ovanför, mellan och under fälten. -->
+    <style name="WidgetSpacer">
         <item name="android:layout_width">match_parent</item>
         <item name="android:layout_height">0dp</item>
         <item name="android:layout_weight">1</item>
+    </style>
+
+    <style name="WidgetPill">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">@dimen/pill_height</item>
         <item name="android:background">@drawable/pill_bg</item>
         <item name="android:gravity">center_vertical</item>
         <item name="android:orientation">horizontal</item>
         <item name="android:paddingStart">@dimen/logo_start</item>
-        <item name="android:paddingEnd">12dp</item>
+        <item name="android:paddingEnd">8dp</item>
     </style>
 
     <style name="WidgetLogo">

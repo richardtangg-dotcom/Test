@@ -1,8 +1,10 @@
 <resources>
-    <dimen name="widget_padding">13dp</dimen>
-    <dimen name="widget_gap">9dp</dimen>
-    <dimen name="widget_radius">45dp</dimen>
-    <dimen name="logo_size">26dp</dimen>
-    <dimen name="logo_start">19dp</dimen>
-    <dimen name="logo_text_gap">9dp</dimen>
+    <!-- Uppmätt från Claude Code-widgeten (146 dp bred på din hemskärm). -->
+    <dimen name="widget_height">178dp</dimen>
+    <dimen name="widget_padding">11dp</dimen>
+    <dimen name="widget_radius">39dp</dimen>
+    <dimen name="pill_height">58dp</dimen>
+    <dimen name="logo_size">23dp</dimen>
+    <dimen name="logo_start">15.5dp</dimen>
+    <dimen name="logo_text_gap">8dp</dimen>
 </resources>
