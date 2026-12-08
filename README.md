@@ -40,3 +40,15 @@ Bygga själv: `./gradlew assembleDebug` (kräver Android SDK, JDK 17).
 - `RtspsProxy` är en liten lokal proxy som sköter TLS mot skrivarens självsignerade certifikat,
   eftersom ExoPlayer bara kan vanlig RTSP.
 - Bambu Clouds API är inofficiellt och kan ändras av Bambu Lab.
+
+## Antigravity-app
+
+Modulen `antigravity/` är en liten separat app (**Antigravity**, med Antigravity-loggan som ikon)
+som visar <https://antigravity.google.com/remote?project=outside-of-project> i helskärm, utan
+webbläsarens adressfält och menyer, så att sidan ser ut som en egen app.
+
+- Inloggning sparas mellan gångerna (cookies). Fönster som sidan öppnar, t.ex. Google-inloggning,
+  visas ovanpå och stängs automatiskt.
+- Androids navigeringsfält (⦀ ◯ ‹) syns alltid längst ner. Statusfältet är dolt men kan
+  visas tillfälligt genom att svepa nedåt från toppen. Bakåt går bakåt på sidan.
+- Byggs i samma körning och läggs upp som `Antigravity-<version>.apk` under **Releases**.
