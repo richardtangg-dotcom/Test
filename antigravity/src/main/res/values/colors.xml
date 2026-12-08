@@ -1,7 +1,0 @@
-<resources>
-    <color name="widget_bg">#FF191917</color>
-    <color name="widget_pill">#FF1F1F1D</color>
-    <color name="widget_tile">#FF30302E</color>
-    <color name="widget_text">#FFFFFFFB</color>
-    <color name="widget_icon">#FFF2F1EC</color>
-</resources>

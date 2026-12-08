@@ -14,4 +14,3 @@ dependencyResolutionManagement {
 }
 rootProject.name = "BambuLive"
 include(":app")
-include(":antigravity")
