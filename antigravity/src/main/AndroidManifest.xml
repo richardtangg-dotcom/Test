@@ -28,7 +28,7 @@
             </intent-filter>
         </activity>
 
-        <!-- Osynlig: startar Gemini-appen från widgeten och stänger sig direkt. -->
+        <!-- Reserv om Gemini inte var installerad när widgeten ritades: startar den eller Play Butik. -->
         <activity
             android:name=".OpenGeminiActivity"
             android:excludeFromRecents="true"
@@ -43,6 +43,7 @@
             android:label="@string/widget_name">
             <intent-filter>
                 <action android:name="android.appwidget.action.APPWIDGET_UPDATE" />
+                <action android:name="android.intent.action.MY_PACKAGE_REPLACED" />
             </intent-filter>
             <meta-data
                 android:name="android.appwidget.provider"

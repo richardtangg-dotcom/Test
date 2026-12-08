@@ -7,8 +7,8 @@ import android.net.Uri;
 import android.os.Bundle;
 
 /**
- * Osynlig mellanstation för widgetens Gemini-knapp: startar den officiella Gemini-appen,
- * eller öppnar den i Play Butik om den inte är installerad.
+ * Reserv för widgetens Gemini-knapp när Gemini-appen saknades när widgeten ritades:
+ * startar Gemini om den har installerats sedan dess, annars Play Butik.
  */
 public class OpenGeminiActivity extends Activity {
 
@@ -21,6 +21,7 @@ public class OpenGeminiActivity extends Activity {
         if (launch != null) {
             launch.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK);
             start(launch);
+            AntigravityWidget.updateAll(this); // nästa tryck går direkt till Gemini
         } else if (!start(new Intent(Intent.ACTION_VIEW,
                 Uri.parse("market://details?id=" + GEMINI_PACKAGE)))) {
             start(new Intent(Intent.ACTION_VIEW,
