@@ -51,8 +51,8 @@ webbläsarens adressfält och menyer, så att sidan ser ut som en egen app.
   visas ovanpå och stängs automatiskt.
 - Androids navigeringsfält (⦀ ◯ ‹) syns alltid längst ner. Statusfältet är dolt men kan
   visas tillfälligt genom att svepa nedåt från toppen. Bakåt går bakåt på sidan.
-- **Widget** i samma stil som Claude Code-widgeten (håll in på hemskärmen → Widgetar → Antigravity):
-  - **Antigravity** (övre knappen) öppnar appen där du var.
-  - **`</>`** öppnar appen på startsidan (`remote?project=outside-of-project`).
-  - **Sök** öppnar Remote-översikten (`antigravity.google.com/remote`).
+- **Widget** i samma stil som Claude Code-widgeten (håll in på hemskärmen → Widgetar → Antigravity),
+  med två knappar:
+  - **Antigravity** öppnar den här appen där du var.
+  - **Gemini** öppnar den officiella Gemini-appen (Play Butik om den inte är installerad).
 - Byggs i samma körning och läggs upp som `Antigravity-<version>.apk` under **Releases**.

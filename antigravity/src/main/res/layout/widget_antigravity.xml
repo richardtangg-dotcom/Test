@@ -7,76 +7,32 @@
     android:orientation="vertical"
     android:padding="@dimen/widget_padding">
 
-    <!-- Övre knappen: logga + namn (proportioner 562:862 som i originalet). -->
+    <!-- Antigravity: öppnar Antigravity-appen. -->
     <LinearLayout
         android:id="@+id/btn_main"
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_weight="562"
-        android:background="@drawable/pill_bg"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingStart="@dimen/logo_start"
-        android:paddingEnd="12dp">
+        style="@style/WidgetPill">
 
         <ImageView
-            android:layout_width="@dimen/logo_size"
-            android:layout_height="@dimen/logo_size"
-            android:importantForAccessibility="no"
-            android:scaleType="fitCenter"
+            style="@style/WidgetLogo"
             android:src="@drawable/antigravity_logo" />
 
         <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/logo_text_gap"
-            android:ellipsize="end"
-            android:fontFamily="sans-serif"
-            android:includeFontPadding="false"
-            android:maxLines="1"
-            android:text="@string/title"
-            android:textColor="@color/widget_text"
-            android:textSize="15sp" />
+            style="@style/WidgetLabel"
+            android:text="@string/title" />
     </LinearLayout>
 
+    <!-- Gemini: öppnar den officiella Gemini-appen. -->
     <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_marginTop="@dimen/widget_gap"
-        android:layout_weight="862"
-        android:orientation="horizontal">
+        android:id="@+id/btn_gemini"
+        style="@style/WidgetPill"
+        android:layout_marginTop="@dimen/widget_gap">
 
-        <FrameLayout
-            android:id="@+id/btn_code"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_weight="1"
-            android:background="@drawable/tile_bg"
-            android:contentDescription="@string/desc_code">
+        <ImageView
+            style="@style/WidgetLogo"
+            android:src="@drawable/gemini_logo" />
 
-            <ImageView
-                android:layout_width="@dimen/icon_size"
-                android:layout_height="@dimen/icon_size"
-                android:layout_gravity="center"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_code" />
-        </FrameLayout>
-
-        <FrameLayout
-            android:id="@+id/btn_search"
-            android:layout_width="0dp"
-            android:layout_height="match_parent"
-            android:layout_marginStart="@dimen/widget_gap"
-            android:layout_weight="1"
-            android:background="@drawable/tile_bg"
-            android:contentDescription="@string/desc_search">
-
-            <ImageView
-                android:layout_width="@dimen/icon_size"
-                android:layout_height="@dimen/icon_size"
-                android:layout_gravity="center"
-                android:importantForAccessibility="no"
-                android:src="@drawable/ic_search" />
-        </FrameLayout>
+        <TextView
+            style="@style/WidgetLabel"
+            android:text="@string/gemini" />
     </LinearLayout>
 </LinearLayout>

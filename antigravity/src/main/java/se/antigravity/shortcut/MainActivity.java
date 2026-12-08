@@ -36,14 +36,6 @@ import java.util.List;
 public class MainActivity extends Activity {
 
     static final String START_URL = "https://antigravity.google.com/remote?project=outside-of-project";
-    /** Remote-översikten med alla datorer och projekt (widgetens sökknapp). */
-    static final String OVERVIEW_URL = "https://antigravity.google.com/remote";
-
-    /** Vad widgeten vill att appen ska göra. */
-    static final String EXTRA_OPEN = "se.antigravity.shortcut.OPEN";
-    static final String OPEN_APP = "app";       // bara öppna appen där du var
-    static final String OPEN_NEW = "new";       // </> : börja om på startsidan
-    static final String OPEN_SEARCH = "search"; // sök : Remote-översikten
     private static final int FILE_REQUEST = 1;
 
     private FrameLayout root;
@@ -66,28 +58,8 @@ public class MainActivity extends Activity {
         root.addView(main, fill());
 
         if (savedInstanceState == null || main.restoreState(savedInstanceState) == null) {
-            String url = urlFor(getIntent());
-            main.loadUrl(url != null ? url : START_URL);
+            main.loadUrl(START_URL);
         }
-    }
-
-    /** Appen är singleTask, så tryck i widgeten när appen redan är igång kommer hit. */
-    @Override
-    protected void onNewIntent(Intent intent) {
-        super.onNewIntent(intent);
-        setIntent(intent);
-        String url = urlFor(intent);
-        if (url == null) return; // "app": visa sidan precis som den var
-        while (!popups.isEmpty()) closePopup(popups.get(popups.size() - 1));
-        main.loadUrl(url);
-    }
-
-    /** Adressen en widgetknapp ska öppna, eller null om sidan ska lämnas som den är. */
-    private static String urlFor(Intent intent) {
-        String what = intent == null ? null : intent.getStringExtra(EXTRA_OPEN);
-        if (OPEN_NEW.equals(what)) return START_URL;
-        if (OPEN_SEARCH.equals(what)) return OVERVIEW_URL;
-        return null;
     }
 
     @SuppressLint("SetJavaScriptEnabled")
