@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.AntigravityWidget" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#FF191917</item>
+        <item name="android:navigationBarColor">#FF191917</item>
+        <item name="android:windowBackground">@color/widget_bg</item>
+        <item name="android:colorAccent">#FF3186FF</item>
+    </style>
+</resources>
