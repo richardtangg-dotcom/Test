@@ -1,3 +1,10 @@
+# Appar i det här repot
+
+- **Bambu Live** (`app/`) – se nedan.
+- **Bilbio** (`bilbio/`) – YouTube på bilskärmen via Android Auto (t.ex. Volvo XC90 2016). Se [bilbio/README.md](bilbio/README.md).
+
+---
+
 # Bambu Live
 
 Android-app med hemskärmswidget som visar din **Bambu Lab P2S** live via **Bambu Cloud**.

@@ -35,3 +35,19 @@ jobs:
           name: Bambu Live (${{ github.ref_name }})
           prerelease: true
           files: BambuLive-${{ env.VERSION }}.apk
+      - name: Bilbio – döp om APK med versionsnummer
+        run: |
+          BILBIO_VERSION=$(grep -oP 'versionName = "\K[^"]+' bilbio/build.gradle.kts)
+          echo "BILBIO_VERSION=$BILBIO_VERSION" >> "$GITHUB_ENV"
+          cp bilbio/build/outputs/apk/debug/bilbio-debug.apk "Bilbio-$BILBIO_VERSION.apk"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: Bilbio-${{ env.BILBIO_VERSION }}
+          path: Bilbio-${{ env.BILBIO_VERSION }}.apk
+      - name: Bilbio – publicera som release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: bilbio-${{ github.ref_name == 'main' && 'latest' || 'dev' }}
+          name: Bilbio (${{ github.ref_name }})
+          prerelease: true
+          files: Bilbio-${{ env.BILBIO_VERSION }}.apk

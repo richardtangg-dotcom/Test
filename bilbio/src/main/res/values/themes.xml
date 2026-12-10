@@ -1,0 +1,8 @@
+<resources>
+    <style name="Theme.Bilbio" parent="android:Theme.Material.NoActionBar">
+        <item name="android:statusBarColor">#FF121212</item>
+        <item name="android:navigationBarColor">#FF121212</item>
+        <item name="android:windowBackground">@android:color/black</item>
+        <item name="android:colorAccent">#FFE53935</item>
+    </style>
+</resources>
